@@ -1,4 +1,4 @@
-// PrepperFamily.org — Service Worker v29 (PWA)
+// PrepperFamily.org — Service Worker v30 (PWA)
 // Estrategia: las páginas se intentan en red primero y se guardan al
 // visitarlas (biblioteca offline); los archivos del sitio se sirven
 // desde la caché cuando ya están guardados. Sin conexión y sin copia
