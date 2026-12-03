@@ -86,11 +86,12 @@
     lastScrollY = y;
   }
 
-  // ── Barra inferior: Guardados · Donar · Ajustes ──────────────────────
+  // ── Barra inferior: Guardados · Donar · Explorar ─────────────────────
+  // (2026-12-02, Jesús: sin botón de Ajustes en la barra; el idioma
+  // vive en el encabezado, como en la web, para que se vea más.)
   function initAppMenu() {
     var savedLabel = isSpanish ? 'Guardados' : 'Saved';
     var donateLabel = isSpanish ? 'Donar' : 'Donate';
-    var settingsLabel = isSpanish ? 'Ajustes' : 'Settings';
     var exploreLabel = isSpanish ? 'Explorar' : 'Explore';
 
     var savedCount = readSaved().length;
@@ -100,7 +101,6 @@
 
     var svgBookmark = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
     var svgHeart = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.6 0 3.1.8 4 2.1C12.9 5.8 14.4 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-    var svgGear = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
     var svgCompass = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="currentColor"/></svg>';
 
@@ -124,8 +124,7 @@
     bar.innerHTML =
       '<a class="pf-app-menu-item' + (isSavedPage ? ' is-active' : '') + '" href="' + savedUrl + '">' + svgBookmark + '<span>' + savedLabel + '</span>' + badge + '</a>' +
       '<button type="button" id="pf-menu-donate" class="pf-app-menu-item pf-app-menu-donate">' + svgHeart + '<span>' + donateLabel + '</span></button>' +
-      '<button type="button" id="pf-menu-explore" class="pf-app-menu-item">' + svgCompass + '<span>' + exploreLabel + '</span></button>' +
-      '<button type="button" id="pf-menu-settings" class="pf-app-menu-item">' + svgGear + '<span>' + settingsLabel + '</span></button>';
+      '<button type="button" id="pf-menu-explore" class="pf-app-menu-item">' + svgCompass + '<span>' + exploreLabel + '</span></button>';
     document.body.appendChild(bar);
     document.body.classList.add('pf-app-menu-on');
   }
@@ -214,11 +213,14 @@
     });
   }
 
-  // ── Ajustes: idioma (cambio real) + Tienda, Juegos, Comunidad ────────
-  // El idioma ya no está en el encabezado: vive en Ajustes. El cambio
-  // es real: va a la MISMA página en el otro idioma (hreflang del
-  // <head>; si la página no tiene, a la raíz del pilar equivalente; si
-  // no, a la home del otro idioma). Así cambia la app y el contenido.
+  // ── Hoja de Ajustes (ya sin botón en la barra) ───────────────────────
+  // (2026-12-02, Jesús: el idioma vive en el encabezado de la app,
+  // botón dorado como en la web.) Esta hoja ya no se abre desde la
+  // barra, pero sus estilos los comparte con la hoja de Explorar, así
+  // que se conservan. El cambio de idioma es real: va a la MISMA página
+  // en el otro idioma (hreflang del <head>; si la página no tiene, a la
+  // raíz del pilar equivalente; si no, a la home del otro idioma). Así
+  // cambia la app y el contenido.
   var settingsSheet = null;
 
   function closeSettingsSheet() {
@@ -396,6 +398,10 @@
   // Se oculta al bajar y reaparece al subir (transición de 200 ms).
   function initAppHeader() {
     var svgSearch = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    var svgGlobe = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    // La píldora muestra el idioma AL QUE se cambia, como en la web.
+    var targetLang = isSpanish ? 'en' : 'es';
+    var langLabel = isSpanish ? 'English' : 'Español';
 
     addStyle('pf-app-header-styles', [
       '#pf-header, #pf-header-partial { display: none !important; }',
@@ -407,9 +413,12 @@
       '.pf-app-header.is-hidden { transform: translateY(-100%); }',
       '.pf-app-header .pf-app-logo { display: block; line-height: 0; }',
       '.pf-app-header .pf-app-logo img { height: 48px; width: auto; display: block; }',
-      '.pf-app-header-actions { display: flex; align-items: center; gap: 2px; }',
+      '.pf-app-header-actions { display: flex; align-items: center; gap: 6px; }',
       '.pf-app-header-btn { min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: #274828; font-family: inherit; font-size: .9rem; font-weight: 700; text-decoration: none; cursor: pointer; }',
-      '.pf-app-header-btn:active { background: rgba(39,72,40,.10); }'
+      '.pf-app-header-btn:active { background: rgba(39,72,40,.10); }',
+      '.pf-app-lang { height: 40px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border: 0; border-radius: 999px; background: linear-gradient(135deg,#f0d493,#cfa435); color: #3a2c0e; font-family: inherit; font-size: .85rem; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 14px rgba(138,96,6,.22); cursor: pointer; }',
+      '.pf-app-lang svg { width: 16px; height: 16px; flex: 0 0 auto; }',
+      '.pf-app-lang:active { transform: translateY(1px); }'
     ]);
 
     var header = document.createElement('header');
@@ -419,8 +428,14 @@
       '<button type="button" class="pf-app-header-btn pf-app-search-btn" aria-label="' + (isSpanish ? 'Buscar' : 'Search') + '">' + svgSearch + '</button>';
     header.innerHTML =
       '<a class="pf-app-logo" href="' + homeUrl + '" aria-label="PrepperFamily.org"><img src="' + base + '/assets/images/header/logo-app.webp" alt="PrepperFamily.org"></a>' +
-      '<span class="pf-app-header-actions">' + searchBtn + '</span>';
+      '<span class="pf-app-header-actions">' +
+        '<button type="button" class="pf-app-lang" id="pf-app-lang" aria-label="' + (isSpanish ? 'Switch to English' : 'Cambiar a español') + '">' + svgGlobe + '<span>' + langLabel + '</span></button>' +
+        searchBtn +
+      '</span>';
     document.body.insertBefore(header, document.body.firstChild);
+
+    var langBtn = header.querySelector('#pf-app-lang');
+    if (langBtn) langBtn.addEventListener('click', function () { switchLanguage(targetLang); });
 
     var searchEl = header.querySelector('.pf-app-search-btn');
     if (searchEl) searchEl.addEventListener('click', function () {
@@ -525,6 +540,7 @@
   var svgBookmarkFilled = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
   var svgShare = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   var svgBack = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var svgGlobe = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function paintReadSave() {
     var btn = document.getElementById('pf-read-save');
@@ -555,12 +571,16 @@
       '.pf-read-progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0%; background: #C9A84C; }'
     ]);
 
-    // Barra mínima: retorno, título, guardar, compartir + progreso.
+    // Barra mínima: retorno, título, idioma, guardar, compartir + progreso.
+    // (2026-12-02: el globo suple en los artículos a la píldora del
+    // encabezado, que aquí no existe; sin él, el artículo no tendría
+    // forma de cambiar de idioma tras quitar Ajustes de la barra.)
     var bar = document.createElement('div');
     bar.className = 'pf-readbar';
     bar.innerHTML =
       '<a class="pf-readbar-btn" id="pf-read-back" href="' + backUrl() + '" aria-label="' + (isSpanish ? 'Volver a la categoría' : 'Back to category') + '">' + svgBack + '</a>' +
       '<span class="pf-readbar-title">' + escapeHtml(cleanTitle()) + '</span>' +
+      '<button type="button" class="pf-readbar-btn" id="pf-read-lang" aria-label="' + (isSpanish ? 'Switch to English' : 'Cambiar a español') + '">' + svgGlobe + '</button>' +
       '<button type="button" class="pf-readbar-btn" id="pf-read-save" aria-label="' + (isSpanish ? 'Guardar' : 'Save') + '">' + svgBookmarkOutline + '</button>' +
       '<button type="button" class="pf-readbar-btn" id="pf-read-share" aria-label="' + (isSpanish ? 'Compartir' : 'Share') + '">' + svgShare + '</button>' +
       '<span class="pf-read-progress" id="pf-read-progress"></span>';
@@ -575,6 +595,7 @@
     }, 1200);
 
     paintReadSave();
+    document.getElementById('pf-read-lang').addEventListener('click', function () { switchLanguage(isSpanish ? 'en' : 'es'); });
     document.getElementById('pf-read-save').addEventListener('click', function () {
       var real = document.getElementById('pf-article-nav-save-btn');
       if (real) { real.click(); setTimeout(paintReadSave, 120); }
