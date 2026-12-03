@@ -536,9 +536,9 @@
     return readSaved().some(function (item) { return item.u === url; });
   }
 
-  var svgBookmarkOutline = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-  var svgBookmarkFilled = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-  var svgShare = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var svgBookmarkOutline = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  var svgBookmarkFilled = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  var svgShare = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   var svgBack = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var svgGlobe = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -564,9 +564,12 @@
       '#pf-header, #pf-header-partial { display: none !important; }',
       'body.pf-app { padding-top: 60px; }',
       'body.pf-app [id] { scroll-margin-top: 70px; }',
-      '.pf-readbar { position: fixed; top: 0; left: 0; right: 0; z-index: 9600; height: 60px; display: flex; align-items: center; gap: 2px; padding: 0 8px; background: #FBF6EC; border-bottom: 1px solid rgba(42,36,30,.10); box-shadow: 0 2px 12px rgba(0,0,0,.08); }',
+      '.pf-readbar { position: fixed; top: 0; left: 0; right: 0; z-index: 9600; height: 60px; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: #FBF6EC; border-bottom: 1px solid rgba(42,36,30,.10); box-shadow: 0 2px 12px rgba(0,0,0,.08); }',
       '.pf-readbar-btn { min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #274828; border-radius: 50%; cursor: pointer; padding: 0; text-decoration: none; }',
       '.pf-readbar-btn:active { background: rgba(39,72,40,.10); }',
+      '.pf-readbar-action { background: #F3E7C3; border: 1px solid #CFA435; box-shadow: 0 1px 3px rgba(0,0,0,.12); }',
+      '.pf-readbar-action:active { background: #EAD9A8; }',
+      '.pf-readbar-lang { min-width: 0; height: 40px; padding: 0 12px; gap: 6px; border-radius: 999px; background: linear-gradient(#F0D493, #CFA435); color: #3A2C0E; font-size: .85rem; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.15); }',
       '.pf-readbar-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: .9rem; font-weight: 700; color: #274828; padding: 0 4px; }',
       '.pf-read-progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0%; background: #C9A84C; }'
     ]);
@@ -575,14 +578,17 @@
     // (2026-12-02: el globo suple en los artículos a la píldora del
     // encabezado, que aquí no existe; sin él, el artículo no tendría
     // forma de cambiar de idioma tras quitar Ajustes de la barra.)
+    // (2026-12-03: idioma, guardar y compartir ahora se ven: píldora
+    // dorada con texto para el idioma y botones con fondo y borde dorado;
+    // antes eran solo iconos y se perdían en la barra.)
     var bar = document.createElement('div');
     bar.className = 'pf-readbar';
     bar.innerHTML =
       '<a class="pf-readbar-btn" id="pf-read-back" href="' + backUrl() + '" aria-label="' + (isSpanish ? 'Volver a la categoría' : 'Back to category') + '">' + svgBack + '</a>' +
       '<span class="pf-readbar-title">' + escapeHtml(cleanTitle()) + '</span>' +
-      '<button type="button" class="pf-readbar-btn" id="pf-read-lang" aria-label="' + (isSpanish ? 'Switch to English' : 'Cambiar a español') + '">' + svgGlobe + '</button>' +
-      '<button type="button" class="pf-readbar-btn" id="pf-read-save" aria-label="' + (isSpanish ? 'Guardar' : 'Save') + '">' + svgBookmarkOutline + '</button>' +
-      '<button type="button" class="pf-readbar-btn" id="pf-read-share" aria-label="' + (isSpanish ? 'Compartir' : 'Share') + '">' + svgShare + '</button>' +
+      '<button type="button" class="pf-readbar-btn pf-readbar-lang" id="pf-read-lang" aria-label="' + (isSpanish ? 'Switch to English' : 'Cambiar a español') + '">' + svgGlobe + '<span>' + (isSpanish ? 'English' : 'Español') + '</span></button>' +
+      '<button type="button" class="pf-readbar-btn pf-readbar-action" id="pf-read-save" aria-label="' + (isSpanish ? 'Guardar' : 'Save') + '">' + svgBookmarkOutline + '</button>' +
+      '<button type="button" class="pf-readbar-btn pf-readbar-action" id="pf-read-share" aria-label="' + (isSpanish ? 'Compartir' : 'Share') + '">' + svgShare + '</button>' +
       '<span class="pf-read-progress" id="pf-read-progress"></span>';
     document.body.insertBefore(bar, document.body.firstChild);
 
