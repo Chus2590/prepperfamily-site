@@ -12,7 +12,7 @@
   p { font-size: 17px; line-height: 1.6; margin: 8px 0; }
   button { margin-top: 16px; background: #274828; color: #FBF6EC; border: 0; border-radius: 8px; padding: 12px 28px; font-size: 17px; font-family: Georgia, serif; cursor: pointer; }
   a { color: #b5781f; }
-  .en { font-size: 14px; color: #6b6252; margin-top: 20px; }
+  .alt { font-size: 14px; color: #6b6252; margin-top: 20px; }
 </style>
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -29,11 +29,28 @@
 <body>
 <main>
   <img width="1200" height="778" src="/assets/images/header/logo.webp" alt="PrepperFamily.org">
-  <h1>Sin conexión</h1>
-  <p>Esta página no está guardada en tu teléfono todavía. Conéctate a internet y vuelve a intentarlo, o abre una página que ya hayas visitado.</p>
-  <button type="button" onclick="location.reload()">Reintentar</button>
-  <p><a href="/es/">Volver a la biblioteca</a></p>
-  <p class="en">You are offline. This page is not saved on your phone yet.</p>
+  <h1 id="off-title">Sin conexión</h1>
+  <p id="off-text">Esta página no está guardada en tu teléfono todavía. Conéctate a internet y vuelve a intentarlo, o abre una página que ya hayas visitado.</p>
+  <button type="button" id="off-retry" onclick="location.reload()">Reintentar</button>
+  <p><a id="off-home" href="/es/">Volver a la biblioteca</a></p>
+  <p class="alt" id="off-alt">You are offline. This page is not saved on your phone yet. <a href="/">Back to the library</a></p>
 </main>
+<script>
+  // La app abre en inglés por defecto, pero esta página era solo en
+  // español. Se muestra en el idioma del teléfono; sin JavaScript queda
+  // en español, como antes, y la otra versión sigue visible abajo.
+  (function () {
+    var lang = (navigator.language || navigator.userLanguage || 'es').toLowerCase();
+    if (lang.indexOf('es') === 0) return;
+    document.documentElement.lang = 'en';
+    document.title = "You're offline \u2014 PrepperFamily.org";
+    document.getElementById('off-title').textContent = "You're offline";
+    document.getElementById('off-text').textContent = 'This page is not saved on your phone yet. Connect to the internet and try again, or open a page you have already visited.';
+    document.getElementById('off-retry').textContent = 'Retry';
+    document.getElementById('off-home').textContent = 'Back to the library';
+    document.getElementById('off-home').setAttribute('href', '/');
+    document.getElementById('off-alt').innerHTML = 'Sin conexi\u00f3n. Esta p\u00e1gina no est\u00e1 guardada en tu tel\u00e9fono todav\u00eda. <a href="/es/">Volver a la biblioteca</a>';
+  })();
+</script>
 </body>
 </html>
