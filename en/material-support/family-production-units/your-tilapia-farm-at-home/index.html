@@ -72,7 +72,7 @@
 .article-tilapia-unit .article-figure img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: .8rem; }
 .article-tilapia-unit .article-figure figcaption { max-width: 50rem; margin: .65rem auto 0; color: var(--muted); font-size: .9rem; line-height: 1.45; text-align: left; overflow-wrap: anywhere; }
 /* ── Article video: thumbnail first, player only on tap ── */
-.article-tilapia-unit .article-video { width: min(100%, 55rem); margin: clamp(3rem, 8vw, 5rem) auto 0; }
+.article-tilapia-unit .article-video { width: min(100%, 55rem); margin: clamp(3rem, 8vw, 5rem) auto; }
 .article-tilapia-unit .article-video h2 { margin: 0 0 1rem; padding: 0 0 .9rem; border-bottom: 2px solid var(--water); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 500; line-height: 1.08; }
 .article-tilapia-unit .article-video-intro { color: var(--muted); }
 .article-tilapia-unit .article-video-frame { position: relative; aspect-ratio: 16 / 9; margin: 1.5rem 0 0; border-radius: .8rem; overflow: hidden; background: #0f1f1d; box-shadow: var(--shadow); }
@@ -202,7 +202,37 @@ tilapia. Nothing goes to waste.</p>
 will build it step by step, you will prepare the water to receive your
 first fingerlings and you will learn to feed them. In the second article
 you will learn to care for the water, to harvest and to start again.</p>
-</div><div class="chapters"><section class="chapter" aria-labelledby="chapter-1"><h2 id="chapter-1">1. The system at a glance</h2>
+</div>
+<section class="article-video" aria-labelledby="video-title">
+<h2 id="video-title">The article on video</h2>
+<p class="article-video-intro">The full system in about 4 minutes: from the empty tank to your table.</p>
+<div class="article-video-frame">
+<a class="article-video-facade" href="https://youtu.be/13NHHf64PXg" target="_blank" rel="noopener" data-video="13NHHf64PXg" aria-label="Watch the video: Your Tilapia Farm at Home (4:23)">
+<img width="1280" height="720" src="https://i.ytimg.com/vi/13NHHf64PXg/maxresdefault.jpg" alt="Video thumbnail: your tilapia farm at home." loading="lazy">
+<span class="article-video-play" aria-hidden="true"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true" focusable="false"><path d="M2 2 L24 15 L2 28 Z" fill="#fffdf7"/></svg></span>
+<span class="article-video-duration" aria-hidden="true">4:23</span>
+</a>
+</div>
+</section>
+<script>
+(function () {
+  var facade = document.querySelector('.article-video-facade');
+  if (!facade) return;
+  facade.addEventListener('click', function (e) {
+    e.preventDefault();
+    var id = facade.getAttribute('data-video');
+    var frame = facade.closest('.article-video-frame');
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&cc_load_policy=0';
+    iframe.title = facade.getAttribute('aria-label') || 'Video';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    frame.innerHTML = '';
+    frame.appendChild(iframe);
+  });
+})();
+</script>
+<div class="chapters"><section class="chapter" aria-labelledby="chapter-1"><h2 id="chapter-1">1. The system at a glance</h2>
 <p>Biofloc is a closed-loop system: the water is cleaned and
 reused constantly. The key is the nitrifying bacteria:
 they convert the toxic ammonia from waste into nitrite and then into
@@ -542,35 +572,6 @@ In the second article you will see how to monitor the water so nothing slips pas
 you, how to harvest your tilapia when they reach their weight, what to do
 if something goes off normal and how much the whole system costs.</p>
 </section></section></div>
-<section class="article-video" aria-labelledby="video-title">
-<h2 id="video-title">The article on video</h2>
-<p class="article-video-intro">The full system in about 4 minutes: from the empty tank to your table.</p>
-<div class="article-video-frame">
-<a class="article-video-facade" href="https://youtu.be/13NHHf64PXg" target="_blank" rel="noopener" data-video="13NHHf64PXg" aria-label="Watch the video: Your Tilapia Farm at Home (4:23)">
-<img width="1280" height="720" src="https://i.ytimg.com/vi/13NHHf64PXg/maxresdefault.jpg" alt="Video thumbnail: your tilapia farm at home." loading="lazy">
-<span class="article-video-play" aria-hidden="true"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true" focusable="false"><path d="M2 2 L24 15 L2 28 Z" fill="#fffdf7"/></svg></span>
-<span class="article-video-duration" aria-hidden="true">4:23</span>
-</a>
-</div>
-</section>
-<script>
-(function () {
-  var facade = document.querySelector('.article-video-facade');
-  if (!facade) return;
-  facade.addEventListener('click', function (e) {
-    e.preventDefault();
-    var id = facade.getAttribute('data-video');
-    var frame = facade.closest('.article-video-frame');
-    var iframe = document.createElement('iframe');
-    iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&cc_load_policy=0';
-    iframe.title = facade.getAttribute('aria-label') || 'Video';
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.allowFullscreen = true;
-    frame.innerHTML = '';
-    frame.appendChild(iframe);
-  });
-})();
-</script>
 </article>
 <div id="pf-sources"></div>
 <div id="pf-article-nav-bottom"></div>

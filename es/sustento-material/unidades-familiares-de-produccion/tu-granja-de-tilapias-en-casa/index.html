@@ -72,7 +72,7 @@
 .article-tilapia-unit .article-figure img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: .8rem; }
 .article-tilapia-unit .article-figure figcaption { max-width: 50rem; margin: .65rem auto 0; color: var(--muted); font-size: .9rem; line-height: 1.45; text-align: left; overflow-wrap: anywhere; }
 /* ── Video del artículo: portada primero, el reproductor solo al tocar ── */
-.article-tilapia-unit .article-video { width: min(100%, 55rem); margin: clamp(3rem, 8vw, 5rem) auto 0; }
+.article-tilapia-unit .article-video { width: min(100%, 55rem); margin: clamp(3rem, 8vw, 5rem) auto; }
 .article-tilapia-unit .article-video h2 { margin: 0 0 1rem; padding: 0 0 .9rem; border-bottom: 2px solid var(--water); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 500; line-height: 1.08; }
 .article-tilapia-unit .article-video-intro { color: var(--muted); }
 .article-tilapia-unit .article-video-frame { position: relative; aspect-ratio: 16 / 9; margin: 1.5rem 0 0; border-radius: .8rem; overflow: hidden; background: #0f1f1d; box-shadow: var(--shadow); }
@@ -202,7 +202,37 @@ tilapias. Nada se desperdicia.</p>
 vas a armar paso a paso, vas a preparar el agua para recibir a tus
 primeros alevines y aprenderás a alimentarlos. En el segundo artículo
 aprenderás a cuidar el agua, a cosechar y a volver a empezar.</p>
-</div><div class="chapters"><section class="chapter" aria-labelledby="chapter-1"><h2 id="chapter-1">1. El sistema de un vistazo</h2>
+</div>
+<section class="article-video" aria-labelledby="video-title">
+<h2 id="video-title">El artículo en video</h2>
+<p class="article-video-intro">El sistema completo en 5 minutos: del tanque vacío a tu mesa.</p>
+<div class="article-video-frame">
+<a class="article-video-facade" href="https://youtu.be/MFdoGSW_8n4" target="_blank" rel="noopener" data-video="MFdoGSW_8n4" aria-label="Ver el video: Tu granja de tilapias en casa (4:53)">
+<img width="1280" height="720" src="https://i.ytimg.com/vi/MFdoGSW_8n4/maxresdefault.jpg" alt="Portada del video: tu granja de tilapias en casa." loading="lazy">
+<span class="article-video-play" aria-hidden="true"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true" focusable="false"><path d="M2 2 L24 15 L2 28 Z" fill="#fffdf7"/></svg></span>
+<span class="article-video-duration" aria-hidden="true">4:53</span>
+</a>
+</div>
+</section>
+<script>
+(function () {
+  var facade = document.querySelector('.article-video-facade');
+  if (!facade) return;
+  facade.addEventListener('click', function (e) {
+    e.preventDefault();
+    var id = facade.getAttribute('data-video');
+    var frame = facade.closest('.article-video-frame');
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&cc_load_policy=0';
+    iframe.title = facade.getAttribute('aria-label') || 'Video';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    frame.innerHTML = '';
+    frame.appendChild(iframe);
+  });
+})();
+</script>
+<div class="chapters"><section class="chapter" aria-labelledby="chapter-1"><h2 id="chapter-1">1. El sistema de un vistazo</h2>
 <p>El biofloc es un sistema de circuito cerrado: el agua se limpia y se
 reutiliza constantemente. La clave son las bacterias nitrificantes:
 convierten el amoníaco tóxico de los desechos en nitrito y luego en
@@ -542,35 +572,6 @@ En el segundo artículo verás cómo monitorear el agua para que nada se te
 escape, cómo cosechar tus tilapias cuando lleguen a su peso, qué hacer
 si algo se sale de lo normal y cuánto cuesta todo el sistema.</p>
 </section></section></div>
-<section class="article-video" aria-labelledby="video-title">
-<h2 id="video-title">El artículo en video</h2>
-<p class="article-video-intro">El sistema completo en 5 minutos: del tanque vacío a tu mesa.</p>
-<div class="article-video-frame">
-<a class="article-video-facade" href="https://youtu.be/MFdoGSW_8n4" target="_blank" rel="noopener" data-video="MFdoGSW_8n4" aria-label="Ver el video: Tu granja de tilapias en casa (4:53)">
-<img width="1280" height="720" src="https://i.ytimg.com/vi/MFdoGSW_8n4/maxresdefault.jpg" alt="Portada del video: tu granja de tilapias en casa." loading="lazy">
-<span class="article-video-play" aria-hidden="true"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true" focusable="false"><path d="M2 2 L24 15 L2 28 Z" fill="#fffdf7"/></svg></span>
-<span class="article-video-duration" aria-hidden="true">4:53</span>
-</a>
-</div>
-</section>
-<script>
-(function () {
-  var facade = document.querySelector('.article-video-facade');
-  if (!facade) return;
-  facade.addEventListener('click', function (e) {
-    e.preventDefault();
-    var id = facade.getAttribute('data-video');
-    var frame = facade.closest('.article-video-frame');
-    var iframe = document.createElement('iframe');
-    iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&cc_load_policy=0';
-    iframe.title = facade.getAttribute('aria-label') || 'Video';
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.allowFullscreen = true;
-    frame.innerHTML = '';
-    frame.appendChild(iframe);
-  });
-})();
-</script>
 </article>
 <div id="pf-sources"></div>
 <div id="pf-article-nav-bottom"></div>
