@@ -1,9 +1,9 @@
-// PrepperFamily.org — Service Worker v36 (PWA)
+// PrepperFamily.org — Service Worker v37 (PWA)
 // Estrategia: las páginas se intentan en red primero y se guardan al
 // visitarlas (biblioteca offline); los archivos del sitio se sirven
 // desde la caché cuando ya están guardados. Sin conexión y sin copia
 // guardada, se muestra /offline.html.
-const CACHE = 'prepperfamily-v36';
+const CACHE = 'prepperfamily-v37';
 const CORE = [
   '/',
  '/es/', '/en/',
@@ -47,11 +47,16 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   // Navegación (páginas): red primero, luego caché, luego offline.
+  // Solo se guardan las páginas que cargaron bien (res.ok): una página
+  // de error guardada se seguiría sirviendo sin conexión aunque la
+  // página ya funcionara. Los archivos ya tenían este mismo filtro.
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(cache => cache.put(req, copy));
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then(cache => cache.put(req, copy));
+        }
         return res;
       }).catch(() =>
         caches.match(req).then(cached => cached || caches.match('/offline.html'))
