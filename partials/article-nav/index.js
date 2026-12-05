@@ -20,9 +20,14 @@
   const shareLabel = isSpanish ? "Compartir" : "Share";
   const saveLabel = isSpanish ? "Guardar" : "Save";
   const savedLabel = isSpanish ? "Guardado" : "Saved";
-  const savedToast = isSpanish
-    ? "Guardado en la app. Lo verás en Guardados."
-    : "Saved in the app. Find it under Saved.";
+  // En la app: «Guardado en la app». En la web no hay app instalada.
+  const savedToast = isStandalone
+    ? (isSpanish
+      ? "Guardado en la app. Lo verás en Guardados."
+      : "Saved in the app. Find it under Saved.")
+    : (isSpanish
+      ? "Guardado. Lo verás en Guardados."
+      : "Saved. Find it under Saved.");
   const removedToast = isSpanish ? "Quitado de Guardados." : "Removed from Saved.";
   const copiedText = isSpanish
     ? "Enlace copiado. Guárdalo donde quieras."
